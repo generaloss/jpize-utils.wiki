@@ -9,3 +9,5 @@ The [*ExtDataInputStream*](src/main/java/jpize/util/io/ExtDataInputStream.java) 
 * * UUID, EulerAngles, AbstractColor, Vectors
 
 # FastReader
+
+The [*FastReader*](src/main/java/jpize/util/io/FastReader.java) class just fast alternative to *java.util.Scanner*
