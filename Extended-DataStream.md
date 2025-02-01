@@ -4,6 +4,6 @@ The [*ExtDataInputStream*](src/main/java/jpize/util/io/ExtDataInputStream.java) 
 
 * Extends *DataInputStream* & *DataOutputStream*
 * Has read/write methods for:
-* * [byte/int/short/long/float/double/*boolean*/char] ***Array, Buffer, List***
-* * [bytes/chars/UTF] ***String***
-* * ***UUID, EulerAngles, IColor, vectors***
+* * byte, int, short, long, float, double, boolean, char & Arrays, Buffers, Lists
+* * byteString, charString, UTFString
+* * UUID, EulerAngles, AbstractColor, Vectors
