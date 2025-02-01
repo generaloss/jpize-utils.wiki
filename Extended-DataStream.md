@@ -1,5 +1,3 @@
-# Extended DataStream
-
 The [*ExtDataInputStream*](src/main/java/jpize/util/io/ExtDataInputStream.java) & [*ExtDataOutputStream*](src/main/java/jpize/util/io/ExtDataOutputStream.java) 
 
 * Extends *DataInputStream* & *DataOutputStream*
