@@ -1,12 +1,11 @@
-## [Resource](src/main/java/jpize/util/res) Concept
-
 The [*Resource*](src/main/java/jpize/util/res/Resource.java) class provides access to files and folders and is extended by:
 * *ExternalResource* - (in filesystem)
 * *InternalResource* - (in resources folder / jar archive root)
 * *URLResource* - (remote url resource)
 
 ---
-The [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) class can only read files (because they can only be placed in the resource folder in the project or in the .jar archive root).
+# [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) 
+Can only read files (because they can only be placed in the resource folder in the project or in the .jar archive root).
 
 ``` java
 // Internal Resource creating methods:
@@ -17,7 +16,8 @@ InternalResource[] resources = Resource.internal(paths);
 InternalResource[] resources = Resource.internal(classLoader, paths);
 ```
 
-The [*ExternalResource*](src/main/java/jpize/util/res/ExternalResource.java) class has additional options:
+# [*ExternalResource*](src/main/java/jpize/util/res/ExternalResource.java)
+Has additional options:
 * write to files
 * create and delete files and folders
 * list resources in folder
@@ -32,7 +32,8 @@ ExternalResource[] resources = Resource.external(filepaths);
 ExternalResource[] resources = Resource.external(files);
 ```
 
-The [*URLResource*](src/main/java/jpize/util/res/URLResource.java) class can download data
+# [*URLResource*](src/main/java/jpize/util/res/URLResource.java)
+Can download data
 
 ``` java
 // URL Resource creating methods:
@@ -43,7 +44,8 @@ URLResource[] resources = Resource.url(urls);
 URLResource[] resources = Resource.url(urlsString);
 ```
 
-The [*ZipResource*](src/main/java/jpize/util/res/ZipResource.java) class can download data
+# [*ZipResource*](src/main/java/jpize/util/res/ZipResource.java)
+Can download data
 ``` java
 // ZIP Resource creating methods:
 ZipResource res = Resource.zip(zipFile, zipEntry);
@@ -52,7 +54,7 @@ ZipResource[] resources = Resource.zip(zipFile);
 
 ---
 
-Examples:
+# Examples
 ``` java
 // info
 Resource res = Resource.internal("/images/cat.jpg");
