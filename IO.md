@@ -1,3 +1,5 @@
+# Extended DataStream
+
 The [*ExtDataInputStream*](src/main/java/jpize/util/io/ExtDataInputStream.java) & [*ExtDataOutputStream*](src/main/java/jpize/util/io/ExtDataOutputStream.java) 
 
 * Extends *DataInputStream* & *DataOutputStream*
@@ -5,3 +7,5 @@ The [*ExtDataInputStream*](src/main/java/jpize/util/io/ExtDataInputStream.java) 
 * * byte, int, short, long, float, double, boolean, char & Arrays, Buffers, Lists
 * * byteString, charString, UTFString
 * * UUID, EulerAngles, AbstractColor, Vectors
+
+# FastReader
