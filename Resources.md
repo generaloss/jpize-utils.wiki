@@ -1,7 +1,11 @@
-The [*Resource*](src/main/java/jpize/util/res/Resource.java) class provides access to files and folders and is extended by:
-* *ExternalResource* - (in filesystem)
-* *InternalResource* - (in resources folder / jar archive root)
-* *URLResource* - (remote url resource)
+# [*Resource*](src/main/java/jpize/util/res/Resource.java)
+
+Организует общий метод доступа к различным ресурсам:
+* *FileResource* - файлы и папки
+* *TempFileResource* - временные файлы
+* *InternalResource* - внутренние ресурсы исполняемого файла (в проекте обычно находятся в папке 'resources')
+* *URLResource* - облачные ресурсы
+* *ZipResource* - файлы и папки zip архива
 
 ---
 # [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) 
