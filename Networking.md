@@ -1,4 +1,4 @@
-## [*Net*](src/main/java/jpize/util/net)
+# TCP
 
 Encrypted TCP connection example:
 ``` java
@@ -78,6 +78,8 @@ public static class MsgPacket extends NetPacket<MyPacketHandler> { // MyPacketHa
     }
 }
 ```
+
+# UDP
 
 UDP connection example:
 ``` java
