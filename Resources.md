@@ -124,7 +124,7 @@ FileResource[] listResources(FilenameFilter filter)
 Класс [*TempFileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/TempFileResource.java) расширяет класс [*FileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/FileResource.java) и не cодержит дополнительных методов. 
 
 > [!IMPORTANT]
-> Не удаляется автоматически по умолчанию. Для этого нужно вызвать метод ```deleteOnExit()```
+> Не удаляется автоматически если не вызвать метод ```deleteOnExit()```
 
 
 
