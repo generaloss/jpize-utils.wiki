@@ -14,13 +14,13 @@
 Содержит следующие методы:
 
 ``` java
-boolean exists()
+boolean exists() 
 
-String path()
+String path() // может быть относительным (не полным)
 
-String name()
-String simpleName()
-String extension()
+String name()       // название файла
+String simpleName() // название файла без расширения
+String extension()  // расширение файла
 
 InputStream inStream()
 ExtDataInputStream inStreamExt()
@@ -45,7 +45,33 @@ InternalResource asInternalRes()
 URLResource asUrlRes()
 ZipResource asZipRes()
 
-String toString()
+String toString() // возвращает путь к ресурсу
+```
+
+__Ресурсы создаются с помощью статических методов в классе [*Resource*](src/main/java/jpize/util/res/Resource.java):__
+
+```java
+FileResource file(String path)
+FileResource file(File file)
+FileResource file(File parent, String child)
+FileResource[] file(String... filepaths)
+FileResource[] file(File... files)
+
+TempFileResource temp(String prefix, String suffix, File directory)
+TempFileResource temp(String prefix, String suffix)
+
+InternalResource internal(String path)
+InternalResource internal(Class<?> classLoader, String path)
+InternalResource[] internal(String... paths)
+InternalResource[] internal(Class<?> classLoader, String... paths)
+
+URLResource url(URL url)
+URLResource url(String url)
+URLResource[] url(URL... urls)
+URLResource[] url(String... urls)
+
+ZipResource zip(ZipFile zipFile, ZipEntry entry)
+ZipResource[] zip(ZipFile zipFile)
 ```
 
 
@@ -66,7 +92,7 @@ boolean isFile()
 boolean create()
 boolean mkdir()
 boolean mkdirs()
-boolean mkAll()
+boolean mkAll() // создает файл и путь до него
 
 boolean delete()
 void deleteOnExit()
@@ -129,89 +155,16 @@ String host()
 # Класс [*ZipResource*](src/main/java/jpize/util/res/ZipResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
 
 ``` java
-ZipFile file()
+ZipFile file() // файл архива
 ZipEntry entry()
 
 boolean isDir()
-boolean isFile()
+boolean isFile() // (не папка)
 
-ZipEntry[] listEntries()
+// нельзя вызывать для файла
+ZipEntry[] listEntries() 
 String[] list()
 ZipResource[] listResources()
 
 String absolutePath()
-```
-
-
-
----
-# Examples
-``` java
-// info
-Resource res = Resource.internal("/images/cat.jpg");
-
-res.name();         // 'cat.jpg'
-res.simpleName();   // 'cat'
-res.extension();    // 'jpg'
-res.path();         // 'images/cat.jpg'
-res.absolutePath(); // '{...}/images/cat.jpg'
-```
-``` java
-// read
-Resource res = Resource.internal("/text/example.txt");
-
-String text       = res.readString();
-byte[] bytes      = res.readBytes();
-ByteBuffer buffer = res.readByteBuffer();
-StringList lines  = res.readLines();
-
-// input
-FastReader reader        = res.reader();
-InputStream inStream     = res.inStream();
-ExtDataInputStream input = res.extDataInput();
-```
-``` java
-// external
-ExternalResource res = Resource.external(".../external_file.txt");
-
-// write
-res.writeString(string);
-res.appendString(string);
-res.writeBytes(bytes);
-
-PrintWriter writer         = res.writer();
-FileOutputStream outStream = res.outStream();
-ExtDataOutputStream output = res.extDataOutput();
-
-// list folder
-ExternalResource res = Resource.external(System.getProperty("home.user")); // home folder
-
-String[] list = res.list();
-String[] list = res.list(filenameFilter);
-ExternalResource[] list = res.listResources();
-ExternalResource[] list = res.listResources(filenameFilter);
-```
-``` java
-// url
-URLResource res = Resource.internal("https://icanhazip.com");
-
-URL url = res.url();
-String protocol = res.protocol(); // 'https'
-String host = res.host();         // 'icanhazip.com'
-```
-``` java
-// zip
-ZipFile zipFile = new ZipFile("archive.zip");
-ZipEntry zipEntry = zipFile.getEntry("dir/");
-
-ZipResource res = Resource.zip(zipFile, zipEntry);
-
-ZipFile zipFile     = res.file();
-ZipEntry zipEntry   = res.entry();
-String path         = res.path();   // "dir/"
-String name         = res.name();   // "dir"
-boolean isDirectory = res.isDir();  // true
-boolean isFile      = res.isFile(); // false
-String[] list       = res.list();   // ["dir/file.txt", "dir/dir2/", "dir/dir2/file.txt"]
-ZipResource[] list  = res.listResources();
 ```
