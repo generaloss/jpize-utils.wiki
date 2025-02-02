@@ -48,7 +48,7 @@ ZipResource asZipRes()
 String toString() // возвращает путь к ресурсу
 ```
 
-__Ресурсы создаются с помощью статических методов в классе [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java):__
+__Экземпляры классов создаются с помощью статических методов класса [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java):__
 
 ```java
 FileResource file(String path)
