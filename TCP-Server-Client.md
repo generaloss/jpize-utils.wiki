@@ -9,8 +9,8 @@ SelectionKey selectionKey()
 
 // sending byte array in different ways
 boolean send(byte[] bytes)
-send(DataStreamWriter streamWriter)
-send(NetPacket<?> packet)
+boolean send(DataStreamWriter streamWriter)
+boolean send(NetPacket<?> packet)
 
 boolean isConnected()
 boolean isClosed()

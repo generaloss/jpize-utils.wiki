@@ -9,8 +9,8 @@ SelectionKey selectionKey()
 
 // отправка массива байтов разными способами
 boolean send(byte[] bytes)
-send(DataStreamWriter streamWriter)
-send(NetPacket<?> packet)
+boolean send(DataStreamWriter streamWriter)
+boolean send(NetPacket<?> packet)
 
 boolean isConnected()
 boolean isClosed()
