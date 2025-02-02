@@ -1,6 +1,6 @@
 # Extended DataStream
 
-The [*ExtDataInputStream*](src/main/java/jpize/util/io/ExtDataInputStream.java) & [*ExtDataOutputStream*](src/main/java/jpize/util/io/ExtDataOutputStream.java) 
+The [*ExtDataInputStream*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/io/ExtDataInputStream.java) & [*ExtDataOutputStream*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/io/ExtDataOutputStream.java) 
 
 * Extends *DataInputStream* & *DataOutputStream*
 * Has read/write methods for:
@@ -10,4 +10,4 @@ The [*ExtDataInputStream*](src/main/java/jpize/util/io/ExtDataInputStream.java) 
 
 # FastReader
 
-The [*FastReader*](src/main/java/jpize/util/io/FastReader.java) class just fast alternative to *java.util.Scanner*
+The [*FastReader*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/io/FastReader.java) class just fast alternative to *java.util.Scanner*
