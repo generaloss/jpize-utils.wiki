@@ -1,3 +1,7 @@
+
+
+
+---
 # Resource
 
 Класс [*Resource*](src/main/java/jpize/util/res/Resource.java) организует общий метод доступа к различным ресурсам:
@@ -8,6 +12,7 @@
 * [*ZipResource*](src/main/java/jpize/util/res/ZipResource.java) - файлы и папки zip архива
 
 Содержит следующие методы:
+
 ``` java
 boolean exists()
 
@@ -43,62 +48,101 @@ ZipResource asZipRes()
 String toString()
 ```
 
+
+
+---
+# FileResource
+
+Класс [*FileResource*](src/main/java/jpize/util/res/FileResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и cодержит дополнительные методы:
+
+``` java
+File file()
+
+String absolutePath()
+
+boolean isDir()
+boolean isFile()
+
+boolean create()
+boolean mkdir()
+boolean mkdirs()
+boolean mkAll()
+
+boolean delete()
+void deleteOnExit()
+
+FileResource child(String name)
+
+FileOutputStream outStream()
+ExtDataOutputStream outStreamExt()
+PrintWriter writer(boolean autoFlush)
+PrintWriter writer()
+
+void writeBytes(byte[] bytes)
+void writeString(String string, Charset charset)
+void writeString(String string)
+void appendString(String string, Charset charset)
+void appendString(String string)
+
+String[] list()
+String[] list(FilenameFilter filter)
+FileResource[] listResources()
+FileResource[] listResources(FilenameFilter filter)
+```
+
+
+
+---
+# TempFileResource
+
+Класс [*TempFileResource*](src/main/java/jpize/util/res/TempFileResource.java) расширяет класс [*FileResource*](src/main/java/jpize/util/res/FileResource.java) и не cодержит дополнительных методов. 
+
+Не удаляется автоматически.
+
+
+
 ---
 # InternalResource
 
-Класс [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и содержит следующие методы:
-``` java
-```
+Класс [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и не содержит дополнительных методов.
 
 
-
-``` java
-// Internal Resource creating methods:
-InternalResource res = Resource.internal(path);
-InternalResource res = Resource.internal(classLoader, path);
-
-InternalResource[] resources = Resource.internal(paths);
-InternalResource[] resources = Resource.internal(classLoader, paths);
-```
-
-# [*ExternalResource*](src/main/java/jpize/util/res/ExternalResource.java)
-Has additional options:
-* write to files
-* create and delete files and folders
-* list resources in folder
-
-``` java
-// External Resource creating methods:
-ExternalResource res = Resource.external(filepath);
-ExternalResource res = Resource.external(file);
-ExternalResource res = Resource.external(parentFile, childString);
-
-ExternalResource[] resources = Resource.external(filepaths);
-ExternalResource[] resources = Resource.external(files);
-```
-
-# [*URLResource*](src/main/java/jpize/util/res/URLResource.java)
-Can download data
-
-``` java
-// URL Resource creating methods:
-URLResource res = Resource.url(url);
-URLResource res = Resource.url(urlString);
-
-URLResource[] resources = Resource.url(urls);
-URLResource[] resources = Resource.url(urlsString);
-```
-
-# [*ZipResource*](src/main/java/jpize/util/res/ZipResource.java)
-Can download data
-``` java
-// ZIP Resource creating methods:
-ZipResource res = Resource.zip(zipFile, zipEntry);
-ZipResource[] resources = Resource.zip(zipFile);
-```
 
 ---
+# URLResource
 
+Класс [*URLResource*](src/main/java/jpize/util/res/URLResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
+
+``` java
+URL url()
+String protocol()
+String host()
+```
+
+
+
+---
+# ZipResource
+
+# Класс [*ZipResource*](src/main/java/jpize/util/res/ZipResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
+
+``` java
+ZipFile file()
+ZipEntry entry()
+
+boolean isDir()
+boolean isFile()
+
+ZipEntry[] listEntries()
+String[] list()
+ZipResource[] listResources()
+
+String absolutePath()
+```
+
+
+
+---
 # Examples
 ``` java
 // info
