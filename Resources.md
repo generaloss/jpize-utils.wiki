@@ -48,7 +48,7 @@ ZipResource asZipRes()
 String toString() // возвращает путь к ресурсу
 ```
 
-__Ресурсы создаются с помощью статических методов в классе [*Resource*](src/main/java/jpize/util/res/Resource.java):__
+__Ресурсы создаются с помощью статических методов в классе [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java):__
 
 ```java
 FileResource file(String path)
@@ -79,7 +79,7 @@ ZipResource[] zip(ZipFile zipFile)
 ---
 # FileResource
 
-Класс [*FileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/FileResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и cодержит дополнительные методы:
+Класс [*FileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/FileResource.java) расширяет класс [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java) и cодержит дополнительные методы:
 
 ``` java
 File file()
@@ -121,7 +121,7 @@ FileResource[] listResources(FilenameFilter filter)
 ---
 # TempFileResource
 
-Класс [*TempFileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/TempFileResource.java) расширяет класс [*FileResource*](src/main/java/jpize/util/res/FileResource.java) и не cодержит дополнительных методов. 
+Класс [*TempFileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/TempFileResource.java) расширяет класс [*FileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/FileResource.java) и не cодержит дополнительных методов. 
 
 > [!IMPORTANT]
 > Не удаляется автоматически по умолчанию. Для этого нужно вызвать метод ```deleteOnExit()```
@@ -139,7 +139,7 @@ FileResource[] listResources(FilenameFilter filter)
 ---
 # URLResource
 
-Класс [*URLResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/URLResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
+Класс [*URLResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/URLResource.java) расширяет класс [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
 
 ``` java
 URL url()
@@ -152,7 +152,7 @@ String host()
 ---
 # ZipResource
 
-# Класс [*ZipResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/ZipResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
+# Класс [*ZipResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/ZipResource.java) расширяет класс [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
 
 ``` java
 ZipFile file() // файл архива
