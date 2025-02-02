@@ -1,15 +1,56 @@
-# [*Resource*](src/main/java/jpize/util/res/Resource.java)
+# Resource
 
-Организует общий метод доступа к различным ресурсам:
-* *FileResource* - файлы и папки
-* *TempFileResource* - временные файлы
-* *InternalResource* - внутренние ресурсы исполняемого файла (в проекте обычно находятся в папке 'resources')
-* *URLResource* - облачные ресурсы
-* *ZipResource* - файлы и папки zip архива
+Класс [*Resource*](src/main/java/jpize/util/res/Resource.java) организует общий метод доступа к различным ресурсам:
+* [*FileResource*](src/main/java/jpize/util/res/FileResource.java) - файлы и папки
+* [*TempFileResource*](src/main/java/jpize/util/res/TempFileResource.java) - временные файлы
+* [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) - внутренние ресурсы исполняемого файла (в проекте обычно находятся в папке 'resources')
+* [*URLResource*](src/main/java/jpize/util/res/URLResource.java) - удаленные (облачные) ресурсы
+* [*ZipResource*](src/main/java/jpize/util/res/ZipResource.java) - файлы и папки zip архива
+
+Содержит следующие методы:
+``` java
+boolean exists()
+
+String path()
+
+String name()
+String simpleName()
+String extension()
+
+InputStream inStream()
+ExtDataInputStream inStreamExt()
+FastReader reader()
+
+byte[] readBytes()
+ByteBuffer readByteBuffer()
+String readString(Charset charset)
+String readString()
+StringList readLines(Charset charset)
+StringList readLines()
+
+boolean isFileRes()
+boolean isTempRes()
+boolean isInternalRes()
+boolean isUrlRes()
+boolean isZipRes()
+
+FileResource asFileRes()
+FileResource asTempRes()
+InternalResource asInternalRes()
+URLResource asUrlRes()
+ZipResource asZipRes()
+
+String toString()
+```
 
 ---
-# [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) 
-Can only read files (because they can only be placed in the resource folder in the project or in the .jar archive root).
+# InternalResource
+
+Класс [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и содержит следующие методы:
+``` java
+```
+
+
 
 ``` java
 // Internal Resource creating methods:
