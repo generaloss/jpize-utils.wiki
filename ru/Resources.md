@@ -20,7 +20,7 @@ String path() // может быть относительным (не полны
 
 String name()       // название файла
 String simpleName() // название файла без расширения
-String extension()  // расширение файла
+String extension()
 
 InputStream inStream()
 ExtDataInputStream inStreamExt()
@@ -121,10 +121,10 @@ FileResource[] listResources(FilenameFilter filter)
 ---
 # TempFileResource
 
-Класс [*TempFileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/TempFileResource.java) расширяет класс [*FileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/FileResource.java) и не cодержит дополнительных методов. 
+Класс [*TempFileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/TempFileResource.java) расширяет класс [*FileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/FileResource.java). 
 
 > [!IMPORTANT]
-> Не удаляется автоматически если не вызвать метод ```deleteOnExit()```
+> Не удаляется автоматически если не вызвать метод ```deleteOnExit()```.
 
 
 
@@ -132,7 +132,7 @@ FileResource[] listResources(FilenameFilter filter)
 ---
 # InternalResource
 
-Класс [*InternalResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/InternalResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java) и не содержит дополнительных методов.
+Класс [*InternalResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/InternalResource.java) расширяет класс [*Resource*](src/main/java/jpize/util/res/Resource.java).
 
 
 
