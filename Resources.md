@@ -4,7 +4,7 @@
 ---
 # Resource
 
-Класс [*Resource*](src/main/java/jpize/util/res/Resource.java) организует общий метод доступа к различным ресурсам:
+Класс [*Resource*](https://github.com/generaloss/jpize-utils/src/main/java/jpize/util/res/Resource.java) организует общий метод доступа к различным ресурсам:
 * [*FileResource*](src/main/java/jpize/util/res/FileResource.java) - файлы и папки
 * [*TempFileResource*](src/main/java/jpize/util/res/TempFileResource.java) - временные файлы
 * [*InternalResource*](src/main/java/jpize/util/res/InternalResource.java) - внутренние ресурсы исполняемого файла (в проекте обычно находятся в папке 'resources')
