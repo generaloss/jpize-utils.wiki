@@ -152,7 +152,7 @@ String host()
 ---
 # ZipResource
 
-# Класс [*ZipResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/ZipResource.java) расширяет класс [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
+Класс [*ZipResource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/ZipResource.java) расширяет класс [*Resource*](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/res/Resource.java) и содержит дополнительные методы:
 
 ``` java
 ZipFile file() // файл архива
