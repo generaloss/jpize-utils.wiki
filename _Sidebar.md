@@ -1,6 +1,6 @@
 ### English
 
-* [Resources](Resources.md)
+* [Resources](en/Resources.md)
 * Network:
   * [TCP Server & Client](TCP-Server-Client.md)
   * [Packets (with TCP)](TCP-Packets.md)
