@@ -41,7 +41,7 @@ public class ServerPacketHandler {
 * This class must contain methods for all packets in whose classes it is specified as an `H` handler.
 * The method must have an argument to pass a specific packet object, such as `(MessagePacket packet)`.
 
-> [!INFO]
+> [!TIP]
 > On the server side, handlers can be created individually
 > for each connection in `TCPServer.setOnConnect(() -> {...})` and attached using the
 > `TCPConnection.attach(handler)` method.
@@ -116,7 +116,7 @@ All that remains is to call `handle()` on the read packets (in our case `Message
 ``` java
 packetDispatcher.handlePackets();
 ``` 
-> [!INFO]
+> [!TIP]
 > It can be called immediately after `readPacket()`
 > or elsewhere to avoid unnecessary load on the
 > server/client thread with the logic of packet processing methods.
