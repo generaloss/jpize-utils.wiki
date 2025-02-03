@@ -1,28 +1,4 @@
-# TCP
 
-Encrypted TCP connection example:
-``` java
-// generate key for connection encoding (you can also use any other Cipher)
-AESKey key = new AESKey(256); 
-
-// create server
-TCPServer server = new TCPServer();
-server.setOnReceive((sender, bytes) -> {
-    System.out.println("Received: " + new String(bytes)); 
-});
-server.setOnConnect((connection) -> {
-    connection.encode(key); 
-});
-server.run(65000);
-
-// create client
-TCPClient client = new TCPClient();
-client.connect("localhost", 65000);
-client.encode(key);
-client.send("Hello, World!".getBytes());
-```
-
-Packets example:
 ``` java
 // create packet handler
 MyPacketHandler handler = new MyPacketHandler();
@@ -77,18 +53,4 @@ public static class MsgPacket extends NetPacket<MyPacketHandler> { // MyPacketHa
         handler.handleMessagePacket(this);
     }
 }
-```
-
-# UDP
-
-UDP connection example:
-``` java
-// open UDP server and listen for datagramm packets
-UDPServer listener = new UDPServer(65000, packet -> {
-    System.out.println(new String(packet.getData())); // receive "Hello, world!"
-});
-
-// connect and send "Hello, world!" bytes
-UDPClient connection = new UDPClient("localhost", 65000);
-connection.send("Hello, world!".getBytes(), "localhost", 65000);
 ```
