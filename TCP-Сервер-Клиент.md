@@ -1,3 +1,37 @@
+# Пример
+
+``` java
+// создаем сервер
+TCPServer server = new TCPServer();
+server.setOnConnect((connection) -> System.out.println("[server]: new connection"));
+server.setOnDisconnect((connection) -> System.out.println("[server]: lost connection"));
+server.setOnReceive((sender, bytes) -> {
+    // принимаем 'ping' и отсылаем 'pong'
+    System.out.println("[server]: received '" + new String(bytes) + "'");
+    sender.send("pong".getBytes());
+});
+server.run(65000);
+
+// создаем клиент
+TCPClient client = new TCPClient();
+client.setOnConnect((connection) -> System.out.println("[client]: connected"));
+client.setOnDisconnect((connection) -> System.out.println("[client]: disconnected"));
+client.setOnReceive((sender, bytes) -> {
+    // принимаем 'pong' и отключаемся
+    System.out.println("[client]: received '" + new String(bytes) + "'");
+    client.disconnect();
+});
+client.connect("localhost", 65000);
+
+// отсылаем сообщение 'ping' и ждем отключения клиента
+client.send("ping".getBytes());
+TimeUtils.waitFor(client::isClosed);
+server.close();
+```
+
+
+
+---
 # TCPConnection
 
 Абстрактный класс [TCPConnection](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPConnection.java) содержит следующие методы:
@@ -46,13 +80,14 @@ void close()
 ---
 # TCPListener
 
-[TCPListener](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListener.java):
+Интерфейс [TCPListener](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListener.java):
 ``` java
 void receive(TCPConnection sender, byte[] bytes)
 ```
 Служит для обработки полученных данных.
 
-[TCPListenerStream](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListenerStream.java):
+---
+Интерфейс [TCPListenerStream](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListenerStream.java):
 ``` java
 void receive(TCPConnection sender, ExtDataInputStream stream)
 ```

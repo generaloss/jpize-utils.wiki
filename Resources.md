@@ -1,3 +1,37 @@
+# Examples
+
+``` java
+// read internal
+Resource res = Resource.internal("/files/file.txt");
+System.out.println(res.readString());
+```
+``` java
+// write file
+FileResource res = Resource.file("./files/file.txt");
+res.mkAll(); // create dirs and file
+res.writeString("Hello, World!");
+```
+``` java
+// temporary file
+FileResource res = Resource.temp("temp-file-", ".txt);
+res.deleteOnExit();
+// write & read
+res.writeString("Hello, World!");
+System.out.println(res.readString());
+```
+``` java
+// read URL content
+Resource res = Resource.url("https://example.url");
+System.out.println(res.readString());
+```
+``` java
+// zip
+ZipFile archive = new ZipFile("./archive.zip");
+ZipResource[] resources = Resource.zip(archive);
+// list resources
+for(ZipResource res: resources)
+    System.out.println(res.path());
+```
 
 
 

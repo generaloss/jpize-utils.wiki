@@ -1,3 +1,37 @@
+# Example
+
+``` java
+// create the server
+TCPServer server = new TCPServer();
+server.setOnConnect((connection) -> System.out.println("[server]: new connection"));
+server.setOnDisconnect((connection) -> System.out.println("[server]: lost connection"));
+server.setOnReceive((sender, bytes) -> {
+    // receive 'ping' & send 'pong'
+    System.out.println("[server]: received '" + new String(bytes) + "'");
+    sender.send("pong".getBytes());
+});
+server.run(65000);
+
+// create the client
+TCPClient client = new TCPClient();
+client.setOnConnect((connection) -> System.out.println("[client]: connected"));
+client.setOnDisconnect((connection) -> System.out.println("[client]: disconnected"));
+client.setOnReceive((sender, bytes) -> {
+    // reveive 'pong' & disconnecting
+    System.out.println("[client]: received '" + new String(bytes) + "'");
+    client.disconnect();
+});
+client.connect("localhost", 65000);
+
+// send the 'ping' message & wait for client disconnection
+client.send("ping".getBytes());
+TimeUtils.waitFor(client::isClosed);
+server.close();
+```
+
+
+
+---
 # TCPConnection
 
 The abstract class [TCPConnection](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPConnection.java) contains following methods:
@@ -46,13 +80,14 @@ PACKET connection type is set by default.
 ---
 # TCPListener
 
-[TCPListener](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListener.java):
+The [TCPListener](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListener.java) interface:
 ``` java
 void receive(TCPConnection sender, byte[] bytes)
 ```
 Used to process received data.
 
-[TCPListenerStream](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListenerStream.java):
+---
+The [TCPListenerStream](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListenerStream.java) interface:
 ``` java
 void receive(TCPConnection sender, ExtDataInputStream stream)
 ```
