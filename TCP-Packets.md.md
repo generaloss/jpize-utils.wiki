@@ -40,6 +40,7 @@ public class ServerPacketHandler {
 ```
 * This class must contain methods for all packets in whose classes it is specified as an `H` handler.
 * The method must have an argument to pass a specific packet object, such as `(MessagePacket packet)`.
+* The same package handler can be used simultaneously on both server and client.
 
 > [!TIP]
 > On the server side, handlers can be created individually
