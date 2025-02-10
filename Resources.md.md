@@ -128,13 +128,25 @@ boolean mkdir()
 boolean mkdirs()
 boolean mkAll() // creates file and path directories
 
+boolean renameTo(File dst)
+boolean renameTo(FileResource dst)
+boolean rename(String name, boolean overwrite)
+boolean rename(String name)
+
 boolean delete()
 void deleteOnExit()
 
+String parentPath()
+File parentFile()
+FileResource parent()
+
 FileResource child(String name)
+FileResource createChild(String name)
 
 FileOutputStream outStream()
 ExtDataOutputStream outStreamExt()
+
+PrintWriter writer(boolean autoFlush, Charset charset)
 PrintWriter writer(boolean autoFlush)
 PrintWriter writer()
 
