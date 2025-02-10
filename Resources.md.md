@@ -50,7 +50,7 @@ Contains following methods:
 ``` java
 boolean exists() 
 
-String path() // may be relative
+String path() // os generalized, may be relative
 
 String name()       // file name
 String simpleName() // file name without extension
