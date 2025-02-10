@@ -131,14 +131,14 @@ boolean mkAll() // creates file and path directories
 boolean renameTo(File dst)
 boolean renameTo(FileResource dst)
 boolean rename(String name, boolean overwrite)
-boolean rename(String name)
+boolean rename(String name) // overwrite=false
 
 boolean delete()
 void deleteOnExit()
 
-String parentPath()
-File parentFile()
 FileResource parent()
+File parentFile()
+String parentPath()
 
 FileResource child(String name)
 FileResource createChild(String name)
