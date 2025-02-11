@@ -173,7 +173,7 @@ FileResource[] listResources(FilenameFilter filter)
 ```
 
 > [!IMPORTANT]
-> The resource will not be relinked to the renamed/moved file.
+> When renaming or moving, the resource will not be relinked to the new file.
 
 
 
