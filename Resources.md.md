@@ -87,9 +87,11 @@ __Instances creates with [*Resource*](https://github.com/generaloss/jpize-utils/
 ```java
 FileResource file(String path)
 FileResource file(File file)
+FileResource file(Path path
 FileResource file(File parent, String child)
-FileResource[] file(String... filepaths)
+FileResource[] file(String... paths)
 FileResource[] file(File... files)
+FileResource[] file(Path... paths)
 
 TempFileResource temp(String prefix, String suffix, File directory)
 TempFileResource temp(String prefix, String suffix)
@@ -119,6 +121,7 @@ The [*FileResource*](https://github.com/generaloss/jpize-utils/tree/master/src/m
 File file()
 
 String absolutePath()
+Path toPath()
 
 boolean isDir()
 boolean isFile()
@@ -132,6 +135,12 @@ boolean renameTo(File dst)
 boolean renameTo(FileResource dst)
 boolean rename(String name, boolean overwrite)
 boolean rename(String name) // overwrite=false
+
+void move(Path target, CopyOption... options)
+void move(String targetPath, CopyOption... options)
+
+FileResource copy(Path target, CopyOption... options)
+FileResource copy(String targetPath, CopyOption... options)
 
 boolean delete()
 void deleteOnExit()
