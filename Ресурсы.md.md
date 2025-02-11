@@ -150,7 +150,8 @@ File parentFile()
 String parentPath()
 
 FileResource child(String name)
-FileResource createChild(String name)
+FileResource createChildFile(String name)
+FileResource createChildDir(String name)
 
 FileOutputStream outStream()
 ExtDataOutputStream outStreamExt()
