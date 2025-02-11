@@ -87,7 +87,7 @@ __Instances creates with [*Resource*](https://github.com/generaloss/jpize-utils/
 ```java
 FileResource file(String path)
 FileResource file(File file)
-FileResource file(Path path
+FileResource file(Path path)
 FileResource file(File parent, String child)
 FileResource[] file(String... paths)
 FileResource[] file(File... files)
