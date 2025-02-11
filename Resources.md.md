@@ -136,8 +136,8 @@ boolean renameTo(FileResource dst)
 boolean rename(String name, boolean overwrite)
 boolean rename(String name) // overwrite=false
 
-void move(Path target, CopyOption... options)
-void move(String targetPath, CopyOption... options)
+FileResource move(Path target, CopyOption... options)
+FileResource move(String targetPath, CopyOption... options)
 
 FileResource copy(Path target, CopyOption... options)
 FileResource copy(String targetPath, CopyOption... options)
@@ -171,6 +171,9 @@ String[] list(FilenameFilter filter)
 FileResource[] listResources()
 FileResource[] listResources(FilenameFilter filter)
 ```
+
+> [!IMPORTANT]
+> The resource will not be relinked to the renamed/moved file.
 
 
 
