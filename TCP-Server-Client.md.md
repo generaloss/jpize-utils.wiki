@@ -116,9 +116,9 @@ TCPClient setOnDisconnect(Consumer<TCPConnection> onDisconnect)
 TCPClient setOnReceive(TCPListener onReceive)
 TCPClient setOnReceiveStream(TCPListenerStream onReceive)
 
-TCPClient connect(SocketAddress socketAddress, Consumer<TCPOptions> socketTuner) // setup options before connecting
+TCPClient connect(SocketAddress socketAddress, Consumer<TCPOptions> socketTuner) // configure socket before connecting
 TCPClient connect(SocketAddress socketAddress)
-TCPClient connect(String host, int port, Consumer<TCPOptions> socketTuner) // setup options before connecting
+TCPClient connect(String host, int port, Consumer<TCPOptions> socketTuner) // configure socket before connecting
 TCPClient connect(String host, int port)
 
 boolean isConnected()
