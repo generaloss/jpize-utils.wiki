@@ -13,7 +13,7 @@ res.writeString("Hello, World!");
 ```
 ``` java
 // temporary file
-FileResource res = Resource.temp("temp-file-", ".txt);
+FileResource res = Resource.temp("temp-file-", ".txt");
 res.deleteOnExit();
 // write & read
 res.writeString("Hello, World!");
