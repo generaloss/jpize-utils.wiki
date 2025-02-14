@@ -116,9 +116,9 @@ TCPClient setOnDisconnect(Consumer<TCPConnection> onDisconnect)
 TCPClient setOnReceive(TCPListener onReceive)
 TCPClient setOnReceiveStream(TCPListenerStream onReceive)
 
-TCPClient connect(SocketAddress socketAddress, Consumer<TCPOptions> socketTuner) // configure socket before connecting
+TCPClient connect(SocketAddress socketAddress, long timeoutMillis)
 TCPClient connect(SocketAddress socketAddress)
-TCPClient connect(String host, int port, Consumer<TCPOptions> socketTuner) // configure socket before connecting
+TCPClient connect(String host, int port, long timeoutMillis)
 TCPClient connect(String host, int port)
 
 boolean isConnected()
@@ -175,9 +175,9 @@ boolean broadcast(TCPConnection except, NetPacket<?> packet)
 
 
 ---
-# TCPOptions
+# TCPSocketOptions
 
-The [TCPOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPOptions.java) class contains following methods:
+The [TCPSocketOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPSocketOptions.java) class contains following methods:
 
 ``` java
 Socket socket()
