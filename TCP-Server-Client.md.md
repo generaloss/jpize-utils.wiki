@@ -171,3 +171,40 @@ boolean broadcast(TCPConnection except, byte[] bytes)
 boolean broadcast(TCPConnection except, DataStreamWriter streamWriter)
 boolean broadcast(TCPConnection except, NetPacket<?> packet)
 ```
+
+
+
+---
+# TCPOptions
+
+The [TCPOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPOptions.java) class contains following methods:
+
+``` java
+boolean getTcpNoDelay()
+TCPOptions setTcpNoDelay(boolean on)
+
+int getSoTimeout()
+TCPOptions setSoTimeout(int timeout)
+
+boolean getKeepAlive()
+TCPOptions setKeepAlive(boolean on)
+
+int getSendBufferSize()
+TCPOptions setSendBufferSize(int size)
+
+int getReceiveBufferSize()
+TCPOptions setReceiveBufferSize(int size)
+
+int getTrafficClass()
+TCPOptions setTrafficClass(int trafficClass)
+
+boolean getReuseAddress()
+TCPOptions setReuseAddress(boolean on)
+
+boolean getOOBInline()
+TCPOptions setOOBInline(boolean on)
+
+int getSoLinger()
+TCPOptions setSoLinger(boolean on, int linger)
+
+```
