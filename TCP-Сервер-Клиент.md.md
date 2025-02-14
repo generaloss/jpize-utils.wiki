@@ -115,9 +115,9 @@ TCPClient setOnDisconnect(Consumer<TCPConnection> onDisconnect)
 TCPClient setOnReceive(TCPListener onReceive)
 TCPClient setOnReceiveStream(TCPListenerStream onReceive)
 
-TCPClient connect(SocketAddress socketAddress, Consumer<TCPOptions> socketTuner) // настройка сокета перед подключением
+TCPClient connect(SocketAddress socketAddress, long timeoutMillis)
 TCPClient connect(SocketAddress socketAddress)
-TCPClient connect(String host, int port, Consumer<TCPOptions> socketTuner) // настройка сокета перед подключением
+TCPClient connect(String host, int port, long timeoutMillis)
 TCPClient connect(String host, int port)
 
 boolean isConnected()
@@ -174,7 +174,7 @@ boolean broadcast(TCPConnection except, NetPacket<?> packet)
 
 
 ---
-# TCPOptions
+# TCPSocketOptions
 
 Класс [TCPSocketOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPSocketOptions.java) содержит следующие методы:
 
