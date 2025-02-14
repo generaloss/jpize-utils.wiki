@@ -184,7 +184,7 @@ boolean getTcpNoDelay()
 TCPOptions setTcpNoDelay(boolean on) // disable Nagle's algorithm (valid for client sockets)
 
 int getSoLinger()
-TCPOptions setSoTimeout(int timeout) // linger on close if data is present
+TCPOptions setSoLinger(boolean on, int linger) // linger on close if data is present
 
 boolean getKeepAlive() 
 TCPOptions setKeepAlive(boolean on) // turn on socket keepalive
