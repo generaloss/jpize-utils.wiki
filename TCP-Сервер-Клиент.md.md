@@ -180,30 +180,26 @@ boolean broadcast(TCPConnection except, NetPacket<?> packet)
 
 ``` java
 boolean getTcpNoDelay()
-TCPOptions setTcpNoDelay(boolean on)
-
-int getSoTimeout()
-TCPOptions setSoTimeout(int timeout)
-
-boolean getKeepAlive()
-TCPOptions setKeepAlive(boolean on)
-
-int getSendBufferSize()
-TCPOptions setSendBufferSize(int size)
-
-int getReceiveBufferSize()
-TCPOptions setReceiveBufferSize(int size)
-
-int getTrafficClass()
-TCPOptions setTrafficClass(int trafficClass)
-
-boolean getReuseAddress()
-TCPOptions setReuseAddress(boolean on)
-
-boolean getOOBInline()
-TCPOptions setOOBInline(boolean on)
+TCPOptions setTcpNoDelay(boolean on) // отключить алгоритм Нагла (только для клиентских сокетов)
 
 int getSoLinger()
-TCPOptions setSoLinger(boolean on, int linger)
+TCPOptions setSoLinger(int timeout) // укажите таймаут для блокировки операций с сокетом (не блокируйте навсегда)
 
+boolean getKeepAlive() 
+TCPOptions setKeepAlive(boolean on) // включите функцию keepalive для сокетов
+
+int getSendBufferSize()
+TCPOptions setSendBufferSize(int size) // задать ориентир размера базовых буферов для исходящего сетевого ввода/вывода
+
+int getReceiveBufferSize()
+TCPOptions setReceiveBufferSize(int size) // задать размер буфера, фактически используемого платформой при приеме данных на этот сокет
+
+int getTrafficClass()
+TCPOptions setTrafficClass(int trafficClass) // малая_стоимость (0x02) | надежность (0x04) | пропускная_способность (0x08) | низкая_задержка (0x10)
+
+boolean getReuseAddress()
+TCPOptions setReuseAddress(boolean on) // включить повторное использование адреса для сокета
+
+boolean getOOBInline()
+TCPOptions setOOBInline(boolean on) // включение поточного приема срочных данных TCP
 ```
