@@ -46,9 +46,6 @@ boolean send(byte[] bytes)
 boolean send(DataStreamWriter streamWriter)
 boolean send(NetPacket<?> packet)
 
-boolean isConnected()
-boolean isClosed()
-
 // установка криптографа для получения или отправки данных
 void encodeOutput(Cipher encryptCipher)
 void encodeInput(Cipher decryptCipher)
@@ -64,8 +61,16 @@ int getLocalPort()
 InetAddress getAddress()
 InetAddress getLocalAddress()
 
+boolean isConnected()
+boolean isClosed()
+
 void close()
-// и некоторые другие..
+
+
+static void registerFactory(Class<?> connectionClass, Factory factory)
+static Factory getFactory(Class<?> connectionClass)
+static Factory getFactory(TCPConnectionType type)
+static TCPConnection create(Class<?> connectionClass, SocketChannel channel, SelectionKey selectionKey, TCPOptions options, Consumer<TCPConnection> onDisconnect)
 ```
 
 Реализации:
@@ -110,7 +115,9 @@ TCPClient setOnDisconnect(Consumer<TCPConnection> onDisconnect)
 TCPClient setOnReceive(TCPListener onReceive)
 TCPClient setOnReceiveStream(TCPListenerStream onReceive)
 
+TCPClient connect(SocketAddress socketAddress, Consumer<TCPOptions> socketTuner) // настройка сокета перед подключением
 TCPClient connect(SocketAddress socketAddress)
+TCPClient connect(String host, int port, Consumer<TCPOptions> socketTuner) // настройка сокета перед подключением
 TCPClient connect(String host, int port)
 
 boolean isConnected()
