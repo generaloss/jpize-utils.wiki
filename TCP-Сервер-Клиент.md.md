@@ -195,7 +195,7 @@ int getReceiveBufferSize()
 TCPOptions setReceiveBufferSize(int size) // задать размер буфера, фактически используемого платформой при приеме данных на этот сокет
 
 int getTrafficClass()
-TCPOptions setTrafficClass(int trafficClass) // малая_стоимость (0x02) | надежность (0x04) | пропускная_способность (0x08) | низкая_задержка (0x10)
+TCPOptions setTrafficClass(int typeOfService) // малая_стоимость (0x02) | надежность (0x04) | пропускная_способность (0x08) | низкая_задержка (0x10)
 
 boolean getReuseAddress()
 TCPOptions setReuseAddress(boolean on) // включить повторное использование адреса для сокета
