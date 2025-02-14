@@ -183,7 +183,7 @@ boolean getTcpNoDelay()
 TCPOptions setTcpNoDelay(boolean on) // отключить алгоритм Нагла (только для клиентских сокетов)
 
 int getSoLinger()
-TCPOptions setSoLinger(boolean on, int linger) // укажите время ожидания закрытия
+TCPOptions setSoLinger(boolean on, int linger) // задержать закрытие сокета, если присутствуют данные 
 
 boolean getKeepAlive() 
 TCPOptions setKeepAlive(boolean on) // включите функцию поддержки соединения для сокетов
