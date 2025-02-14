@@ -179,6 +179,8 @@ boolean broadcast(TCPConnection except, NetPacket<?> packet)
 Класс [TCPOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPOptions.java) содержит следующие методы:
 
 ``` java
+Socket socket()
+
 boolean getTcpNoDelay()
 TCPOptions setTcpNoDelay(boolean on) // отключить алгоритм Нагла (только для клиентских сокетов)
 
