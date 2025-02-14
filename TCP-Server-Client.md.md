@@ -196,7 +196,7 @@ int getReceiveBufferSize()
 TCPOptions setReceiveBufferSize(int size) // set the size of the buffer actually used by the platform when receiving in data on this socket
 
 int getTrafficClass()
-TCPOptions setTrafficClass(int trafficClass) // low_cost (0x02) | reliability (0x04) | throughput (0x08) | low_delay (0x10)
+TCPOptions setTrafficClass(int typeOfService) // low_cost (0x02) | reliability (0x04) | throughput (0x08) | low_delay (0x10)
 
 boolean getReuseAddress()
 TCPOptions setReuseAddress(boolean on) // enable reuse address for a socket
