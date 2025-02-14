@@ -6,7 +6,8 @@ Both sides work in _**non-blocking mode**_.
 
 
 
----# Example
+---
+# Example
 
 ``` java
 // create the server
