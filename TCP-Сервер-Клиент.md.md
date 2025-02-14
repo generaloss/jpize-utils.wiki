@@ -176,7 +176,7 @@ boolean broadcast(TCPConnection except, NetPacket<?> packet)
 ---
 # TCPOptions
 
-Класс [TCPOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPOptions.java) содержит следующие методы:
+Класс [TCPSocketOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPSocketOptions.java) содержит следующие методы:
 
 ``` java
 Socket socket()
