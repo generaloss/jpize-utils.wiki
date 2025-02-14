@@ -1,4 +1,12 @@
-# Example
+# Overview
+
+The jpize.net.tcp package contains classes that will make it easy to design and write a TCP server and client. 
+
+Both sides work in _**non-blocking mode**_.
+
+
+
+---# Example
 
 ``` java
 // create the server
