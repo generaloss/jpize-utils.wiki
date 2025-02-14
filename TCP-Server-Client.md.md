@@ -181,30 +181,26 @@ The [TCPOptions](https://github.com/generaloss/jpize-utils/tree/master/src/main/
 
 ``` java
 boolean getTcpNoDelay()
-TCPOptions setTcpNoDelay(boolean on)
+TCPOptions setTcpNoDelay(boolean on) // disable Nagle's algorithm (valid for client sockets)
 
 int getSoTimeout()
-TCPOptions setSoTimeout(int timeout)
+TCPOptions setSoTimeout(int timeout) // specify a timeout on blocking socket operations (don't block forever)
 
-boolean getKeepAlive()
-TCPOptions setKeepAlive(boolean on)
+boolean getKeepAlive() 
+TCPOptions setKeepAlive(boolean on) // turn on socket keepalive
 
 int getSendBufferSize()
-TCPOptions setSendBufferSize(int size)
+TCPOptions setSendBufferSize(int size) // set a hint the size of the underlying buffers for outgoing network I/O
 
 int getReceiveBufferSize()
-TCPOptions setReceiveBufferSize(int size)
+TCPOptions setReceiveBufferSize(int size) // get the size of the buffer actually used by the platform when receiving in data on this socket
 
 int getTrafficClass()
-TCPOptions setTrafficClass(int trafficClass)
+TCPOptions setTrafficClass(int trafficClass) // lowcost (0x02) | reliability (0x04) | throughput (0x08) | lowdelay (0x10)
 
 boolean getReuseAddress()
-TCPOptions setReuseAddress(boolean on)
+TCPOptions setReuseAddress(boolean on) // enable reuse address for a socket
 
 boolean getOOBInline()
-TCPOptions setOOBInline(boolean on)
-
-int getSoLinger()
-TCPOptions setSoLinger(boolean on, int linger)
-
+TCPOptions setOOBInline(boolean on) // enable inline reception of TCP urgent data
 ```
