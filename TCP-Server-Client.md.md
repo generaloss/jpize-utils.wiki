@@ -47,9 +47,6 @@ boolean send(byte[] bytes)
 boolean send(DataStreamWriter streamWriter)
 boolean send(NetPacket<?> packet)
 
-boolean isConnected()
-boolean isClosed()
-
 // set cipher for receiving or sending data
 void encodeOutput(Cipher encryptCipher)
 void encodeInput(Cipher decryptCipher)
@@ -65,8 +62,16 @@ int getLocalPort()
 InetAddress getAddress()
 InetAddress getLocalAddress()
 
+boolean isConnected()
+boolean isClosed()
+
 void close()
-// and some others..
+
+
+static void registerFactory(Class<?> connectionClass, Factory factory)
+static Factory getFactory(Class<?> connectionClass)
+static Factory getFactory(TCPConnectionType type)
+static TCPConnection create(Class<?> connectionClass, SocketChannel channel, SelectionKey selectionKey, TCPOptions options, Consumer<TCPConnection> onDisconnect)
 ```
 
 Implementations:
