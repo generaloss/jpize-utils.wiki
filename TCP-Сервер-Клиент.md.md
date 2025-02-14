@@ -183,10 +183,10 @@ boolean getTcpNoDelay()
 TCPOptions setTcpNoDelay(boolean on) // отключить алгоритм Нагла (только для клиентских сокетов)
 
 int getSoLinger()
-TCPOptions setSoLinger(int timeout) // укажите таймаут для блокировки операций с сокетом (не блокируйте навсегда)
+TCPOptions setSoLinger(int timeout) // укажите время ожидания закрытия
 
 boolean getKeepAlive() 
-TCPOptions setKeepAlive(boolean on) // включите функцию keepalive для сокетов
+TCPOptions setKeepAlive(boolean on) // включите функцию поддержки соединения для сокетов
 
 int getSendBufferSize()
 TCPOptions setSendBufferSize(int size) // задать ориентир размера базовых буферов для исходящего сетевого ввода/вывода
