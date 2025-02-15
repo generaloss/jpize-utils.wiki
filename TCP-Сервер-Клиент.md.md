@@ -49,6 +49,7 @@ server.close();
 SocketChannel channel()
 Socket socket()
 SelectionKey selectionKey()
+TCPOptions options()
 
 // отправка массива байтов разными способами
 boolean send(byte[] bytes)
