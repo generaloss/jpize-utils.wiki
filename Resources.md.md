@@ -74,7 +74,7 @@ boolean isUrlRes()
 boolean isZipRes()
 
 FileResource asFileRes()
-FileResource asTempRes()
+TempFileResource asTempRes()
 InternalResource asInternalRes()
 URLResource asUrlRes()
 ZipResource asZipRes()
@@ -127,9 +127,9 @@ boolean isDir()
 boolean isFile()
 
 boolean create()
+boolean createWithParents() // creates file and path directories
 boolean mkdir()
 boolean mkdirs()
-boolean mkAll() // creates file and path directories
 
 boolean renameTo(File dst)
 boolean renameTo(FileResource dst)
