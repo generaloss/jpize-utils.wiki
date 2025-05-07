@@ -12,8 +12,8 @@ Both sides work in _**non-blocking mode**_.
 ``` java
 // create the server
 TCPServer server = new TCPServer();
-server.setOnConnect((connection) -> System.out.println("[Server connection]: new connection"));
-server.setOnDisconnect((connection, message) -> System.out.println("[Server connection]: lost connection: " + message));
+server.setOnConnect((connection) -> System.out.println("[Server] New connection"));
+server.setOnDisconnect((connection, message) -> System.out.println("[Server] Lost connection: " + message));
 server.setOnReceive((sender, bytes) -> {
     // receive 'ping' & send 'pong'
     System.out.println("[server]: received '" + new String(bytes) + "'");
@@ -23,8 +23,8 @@ server.run(65000);
 
 // create the client
 TCPClient client = new TCPClient();
-client.setOnConnect((connection) -> System.out.println("[client]: connected"));
-client.setOnDisconnect((connection, message) -> System.out.println("[client]: disconnected: " + message));
+client.setOnConnect((connection) -> System.out.println("[Client] Connected"));
+client.setOnDisconnect((connection, message) -> System.out.println("[Client] Disconnected: " + message));
 client.setOnReceive((sender, bytes) -> {
     // reveive 'pong' & disconnecting
     System.out.println("[client]: received '" + new String(bytes) + "'");
