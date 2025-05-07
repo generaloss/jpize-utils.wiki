@@ -12,8 +12,8 @@ Both sides work in _**non-blocking mode**_.
 ``` java
 // create the server
 TCPServer server = new TCPServer();
-server.setOnConnect((connection) -> System.out.println("[server]: new connection"));
-server.setOnDisconnect((connection) -> System.out.println("[server]: lost connection"));
+server.setOnConnect((connection) -> System.out.println("[Server connection]: new connection"));
+server.setOnDisconnect((connection, message) -> System.out.println("[Server connection]: lost connection: " + message));
 server.setOnReceive((sender, bytes) -> {
     // receive 'ping' & send 'pong'
     System.out.println("[server]: received '" + new String(bytes) + "'");
@@ -24,7 +24,7 @@ server.run(65000);
 // create the client
 TCPClient client = new TCPClient();
 client.setOnConnect((connection) -> System.out.println("[client]: connected"));
-client.setOnDisconnect((connection) -> System.out.println("[client]: disconnected"));
+client.setOnDisconnect((connection, message) -> System.out.println("[client]: disconnected: " + message));
 client.setOnReceive((sender, bytes) -> {
     // reveive 'pong' & disconnecting
     System.out.println("[client]: received '" + new String(bytes) + "'");
@@ -49,7 +49,7 @@ The abstract class [TCPConnection](https://github.com/generaloss/jpize-utils/tre
 SocketChannel channel()
 Socket socket()
 SelectionKey selectionKey()
-TCPOptions options()
+TCPSocketOptions options()
 
 // sending byte array in different ways
 boolean send(byte[] bytes)
@@ -80,7 +80,7 @@ void close()
 static void registerFactory(Class<?> connectionClass, Factory factory)
 static Factory getFactory(Class<?> connectionClass)
 static Factory getFactory(TCPConnectionType type)
-static TCPConnection create(Class<?> connectionClass, SocketChannel channel, SelectionKey selectionKey, TCPOptions options, Consumer<TCPConnection> onDisconnect)
+static TCPConnection create(Class<?> connectionClass, SocketChannel channel, SelectionKey selectionKey, TCPOptions options, TCPCloseable onClose)
 ```
 
 Implementations:
@@ -121,7 +121,7 @@ TCPClient setConnectionType(Class<?> tcpConnectionClass)
 TCPClient setConnectionType(TCPConnectionType type)
 
 TCPClient setOnConnect(Consumer<TCPConnection> onConnect)
-TCPClient setOnDisconnect(Consumer<TCPConnection> onDisconnect)
+TCPClient setOnDisconnect(TCPCloseable onDisconnect)
 TCPClient setOnReceive(TCPListener onReceive)
 TCPClient setOnReceiveStream(TCPListenerStream onReceive)
 
@@ -157,7 +157,7 @@ TCPServer setConnectionType(Class<?> tcpConnectionClass)
 TCPServer setConnectionType(TCPConnectionType type)
 
 TCPServer setOnConnect(Consumer<TCPConnection> onConnect)
-TCPServer setOnDisconnect(Consumer<TCPConnection> onDisconnect)
+TCPServer setOnDisconnect(TCPCloseable onDisconnect)
 TCPServer setOnReceive(TCPListener onReceive)
 TCPServer setOnReceiveStream(TCPListenerStream onReceive)
 
@@ -214,4 +214,6 @@ TCPOptions setReuseAddress(boolean on) // enable reuse address for a socket
 
 boolean getOOBInline()
 TCPOptions setOOBInline(boolean on) // enable inline reception of TCP urgent data
+
+String toString()
 ```
