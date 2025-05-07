@@ -93,7 +93,7 @@ Implementations:
 PACKET connection type is set by default.
 
 ---
-# TCPListener
+# Interfaces
 
 The [TCPListener](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListener.java) interface:
 ``` java
