@@ -13,7 +13,7 @@
 // создаем сервер
 TCPServer server = new TCPServer();
 server.setOnConnect((connection) -> System.out.println("[server]: new connection"));
-server.setOnDisconnect((connection) -> System.out.println("[server]: lost connection"));
+server.setOnDisconnect((connection, message) -> System.out.println("[Server connection]: lost connection: " + message));
 server.setOnReceive((sender, bytes) -> {
     // принимаем 'ping' и отсылаем 'pong'
     System.out.println("[server]: received '" + new String(bytes) + "'");
@@ -24,7 +24,7 @@ server.run(65000);
 // создаем клиент
 TCPClient client = new TCPClient();
 client.setOnConnect((connection) -> System.out.println("[client]: connected"));
-client.setOnDisconnect((connection) -> System.out.println("[client]: disconnected"));
+client.setOnDisconnect((connection, message) -> System.out.println("[client]: disconnected: " + message));
 client.setOnReceive((sender, bytes) -> {
     // принимаем 'pong' и отключаемся
     System.out.println("[client]: received '" + new String(bytes) + "'");
@@ -49,7 +49,7 @@ server.close();
 SocketChannel channel()
 Socket socket()
 SelectionKey selectionKey()
-TCPOptions options()
+TCPSocketOptions options()
 
 // отправка массива байтов разными способами
 boolean send(byte[] bytes)
@@ -80,7 +80,7 @@ void close()
 static void registerFactory(Class<?> connectionClass, Factory factory)
 static Factory getFactory(Class<?> connectionClass)
 static Factory getFactory(TCPConnectionType type)
-static TCPConnection create(Class<?> connectionClass, SocketChannel channel, SelectionKey selectionKey, TCPOptions options, Consumer<TCPConnection> onDisconnect)
+static TCPConnection create(Class<?> connectionClass, SocketChannel channel, SelectionKey selectionKey, TCPOptions options, TCPCloseable onClose)
 ```
 
 Реализации:
@@ -121,7 +121,7 @@ TCPClient setConnectionType(Class<?> tcpConnectionClass)
 TCPClient setConnectionType(TCPConnectionType type)
 
 TCPClient setOnConnect(Consumer<TCPConnection> onConnect)
-TCPClient setOnDisconnect(Consumer<TCPConnection> onDisconnect)
+TCPClient setOnDisconnect(TCPCloseable onDisconnect)
 TCPClient setOnReceive(TCPListener onReceive)
 TCPClient setOnReceiveStream(TCPListenerStream onReceive)
 
@@ -157,7 +157,7 @@ TCPServer setConnectionType(Class<?> tcpConnectionClass)
 TCPServer setConnectionType(TCPConnectionType type)
 
 TCPServer setOnConnect(Consumer<TCPConnection> onConnect)
-TCPServer setOnDisconnect(Consumer<TCPConnection> onDisconnect)
+TCPServer setOnDisconnect(TCPCloseable onDisconnect)
 TCPServer setOnReceive(TCPListener onReceive)
 TCPServer setOnReceiveStream(TCPListenerStream onReceive)
 
@@ -214,4 +214,6 @@ TCPOptions setReuseAddress(boolean on) // включить повторное и
 
 boolean getOOBInline()
 TCPOptions setOOBInline(boolean on) // включение поточного приема срочных данных TCP
+
+String toString()
 ```
