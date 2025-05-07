@@ -109,6 +109,12 @@ void receive(TCPConnection sender, ExtDataInputStream stream)
 Provides [ExtDataInputStream](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/io/ExtDataInputStream.java) instead of byte array for more convenient data reading.
 
 ---
+The [TCPCloseable](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPCloseable.java) interface:
+``` java
+void close(TCPConnection connection, String message)
+```
+
+---
 # TCPClient
 
 The [TCPClient](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPClient.java) class contains following methods:
