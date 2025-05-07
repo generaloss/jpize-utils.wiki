@@ -12,8 +12,8 @@
 ``` java
 // создаем сервер
 TCPServer server = new TCPServer();
-server.setOnConnect((connection) -> System.out.println("[server]: new connection"));
-server.setOnDisconnect((connection, message) -> System.out.println("[Server connection]: lost connection: " + message));
+server.setOnConnect((connection) -> System.out.println("[Server] New connection"));
+server.setOnDisconnect((connection, message) -> System.out.println("[Server] Lost connection: " + message));
 server.setOnReceive((sender, bytes) -> {
     // принимаем 'ping' и отсылаем 'pong'
     System.out.println("[server]: received '" + new String(bytes) + "'");
@@ -23,8 +23,8 @@ server.run(65000);
 
 // создаем клиент
 TCPClient client = new TCPClient();
-client.setOnConnect((connection) -> System.out.println("[client]: connected"));
-client.setOnDisconnect((connection, message) -> System.out.println("[client]: disconnected: " + message));
+client.setOnConnect((connection) -> System.out.println("[Сlient] Connected"));
+client.setOnDisconnect((connection, message) -> System.out.println("[Сlient] Disconnected: " + message));
 client.setOnReceive((sender, bytes) -> {
     // принимаем 'pong' и отключаемся
     System.out.println("[client]: received '" + new String(bytes) + "'");
