@@ -93,7 +93,7 @@ static TCPConnection create(Class<?> connectionClass, SocketChannel channel, Sel
 По умолчанию установлен тип подключения PACKET.
 
 ---
-# TCPListener
+# Интерфейсы
 
 Интерфейс [TCPListener](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/TCPListener.java):
 ``` java
