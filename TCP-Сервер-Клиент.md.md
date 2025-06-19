@@ -90,7 +90,7 @@ static TCPConnection create(Class<?> connectionClass, SocketChannel channel, Sel
 | [NativeTCPConnection](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/NativeTCPConnection.java) | NATIVE            | Реализует стандартный механизм отправки и получения данных |
 | [PacketTCPConnection](https://github.com/generaloss/jpize-utils/tree/master/src/main/java/jpize/util/net/tcp/PacketTCPConnection.java) | PACKET            | Гарантированно читает весь массив отправленных байтов      | 
 
-По умолчанию установлен тип подключения PACKET.
+По умолчанию установлен тип соединения PACKET.
 
 ---
 # Интерфейсы
